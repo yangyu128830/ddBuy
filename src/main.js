@@ -48,6 +48,9 @@ import 'reset-css'
 //  全局引入 过滤器
 import '@/config/filter'
 
+// 引入mock数据
+import './mock/home'
+import './mock/login'
 
 new Vue({
     router,

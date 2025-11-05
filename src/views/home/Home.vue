@@ -127,7 +127,7 @@ export default {
   .head {
     margin-top: -3rem;
     width: 100%;
-    background-image: url("../../images/home/backImage.png");
+    background-image: url("http://518taole.7-orange.cn/backImage.png");
   }
 }
 .van-divider {

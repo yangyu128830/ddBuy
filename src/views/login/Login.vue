@@ -62,7 +62,7 @@
                          maxlength="11"
                          :label="$t('login.phoneNumber')"
                          :placeholder="$t('login.phoneInput')"
-                         :error-message="phoneNumberRight?'':$('login.phoneNumberNotCorrect')" />
+                         :error-message="phoneNumberRight?'':$t('login.phoneNumberNotCorrect')" />
               <van-field center
                          clearable
                          required
@@ -141,7 +141,7 @@
 // 引入Vant的组件
 import { Toast, Dialog } from 'vant'
 // 引入API调用接口
-import { getPhoneCaptcha, phoneCaptchaLogin, pwdLogin } from '../../serve/api/index.js'
+import { getPhoneCaptcha, phoneCaptchaLogin, pwdLogin, userRegister } from '../../serve/api/index.js'
 // 引入vuex
 import { mapState, mapActions, mapMutations } from 'vuex'
 
@@ -285,7 +285,7 @@ export default {
           return;
         }
         // 5.2.2 请求后台
-        let ref = await phoneCaptchaLogin(this.login_userName, this.login_password);
+        let ref = await pwdLogin(this.login_userName, this.login_password, this.imgCaptcha);
         this.syncuserInfo(ref.data);
         this.$router.back();
       }
@@ -302,19 +302,14 @@ export default {
           message: this.$t('login.phoneNumberNotCorrect'),
           duration: 800
         })
-      } else if (this.register_pwd.length < 0) {
-        Toast({
-          message: this.$t('login.passTip'),
-          duration: 800
-        })
       } else if (this.register_pwd.length < 6) {
         Toast({
           message: this.$t('login.passTip2'),
           duration: 800
         })
       } else {
-        // 6.1 请求后台登录接口
-        let ref = await phoneCaptchaLogin(this.register_userName, this.register_pwd);
+        // 6.1 请求后台注册接口
+        let ref = await userRegister(this.register_userName, this.register_pwd);
         // 设置userInfo 保存到vuex和本地
         this.syncuserInfo(ref.data);
         this.$router.back();
